@@ -1,3 +1,5 @@
 {
-  "$schema": "./node_modules/fallow/schema.json"
+  "$schema": "./node_modules/fallow/schema.json",
+  // Browser tests import the built package by its dev-server URL, not a file path.
+  "ignoreUnresolvedImports": ["/packages/core/dist/*"]
 }
