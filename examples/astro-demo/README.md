@@ -56,6 +56,12 @@ To build the demo:
 pnpm --dir examples/astro-demo build
 ```
 
+To type-check the demo, including `.astro` files through [`@astrojs/ts-content-mapper`](https://www.npmjs.com/package/@astrojs/ts-content-mapper) and TypeScript 7.1:
+
+```sh
+pnpm --dir examples/astro-demo typecheck
+```
+
 The [examples page](src/pages/examples.astro) shows branches, reverse connections, and appearance customization.
 
 The [grouped-flow demo](src/pages/grouped.astro), served at `/grouped/`, shows navigation groups, Worker decisions with inline condition labels, and a linear flow with unlabeled connections. It is a development preview of the grouped-flow roadmap.

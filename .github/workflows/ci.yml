@@ -25,6 +25,7 @@ jobs:
       - run: pnpm test:automation
       - run: pnpm unused:check
       - run: pnpm docs:check
+      - run: pnpm --dir examples/astro-demo typecheck
       - run: pnpm --dir examples/astro-demo build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:browser
