@@ -1,7 +1,7 @@
 {
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.3.4",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "build:core": "pnpm --filter somenflow build",
     "build": "pnpm build:core",
@@ -17,11 +17,11 @@
     "test:automation": "node --test .github/scripts/*.test.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
-    "fallow": "3.53.0",
-    "lefthook": "2.2.4",
-    "markdownlint-cli2": "0.24.2",
-    "typescript": "7.0.2",
-    "vite-plus": "1.9.0"
+    "@playwright/test": "1.66.1",
+    "fallow": "3.59.1",
+    "lefthook": "2.3.3",
+    "markdownlint-cli2": "0.25.0",
+    "typescript": "7.1.2",
+    "vite-plus": "1.11.1"
   }
 }
