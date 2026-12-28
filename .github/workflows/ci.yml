@@ -18,7 +18,7 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - run: npm install --global pnpm@12.3.4
+      - run: npm install --global pnpm@12.30.1
       - run: pnpm install --frozen-lockfile
       - run: pnpm code:check
       - run: pnpm test
