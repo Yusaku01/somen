@@ -36,6 +36,17 @@ test('CI, private development dependencies and package devDependencies stay inte
   );
 });
 
+test('release bookkeeping stays internal without hiding changes to the CLI', () => {
+  const files = [
+    '.changeset/pre/fix.md',
+    'packages/core/CHANGELOG.md',
+    'packages/core/package.json',
+  ];
+  const manifests = { before: manifest, after: { ...manifest, version: '0.1.0-alpha.5' } };
+  assert.equal(change(files, { manifests }), true);
+  assert.equal(change([...files, 'packages/core/cli/index.mjs'], { manifests }), false);
+});
+
 test('published dependencies, engines, build behavior and mixed changes stay visible', () => {
   for (const update of [
     { dependencies: { runtime: '1.0.0' } },

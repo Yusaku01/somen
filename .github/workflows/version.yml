@@ -1,0 +1,48 @@
+name: Release PR
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-pr
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Prepare release pull request
+    if: github.repository == 'Yusaku01/somen' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: npm install --global pnpm@12.30.1
+      - run: pnpm install --frozen-lockfile
+      - uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        # The version action resets the PR branch to the event SHA, even on a rerun.
+        if: steps.checkout.outputs.commit == github.sha
+        id: changesets
+      # Only release.yml may publish, after CI and CodeQL pass on main.
+      - uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        if: steps.changesets.outputs.mode == 'version'
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: pnpm release:version
+          commit-message: "ci: release"
+          pr-title: "ci: release"

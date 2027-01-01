@@ -36,6 +36,6 @@ CI runs this test as well. Git hooks keep their existing checks and do not launc
 
 ## Releases
 
-Maintainers update the version in `packages/core/package.json` and commit it to `main`. Pushing a tag named `v` followed by that exact version starts the release workflow. It runs the checks, publishes `somenflow` to npm using Trusted Publishing, and creates a GitHub Release after publication succeeds. Prerelease versions use their prerelease identifier as the npm dist-tag; stable versions use `latest`.
+Include a [changeset](.changeset/README.md) in PRs that change how people use `somenflow`. Run `pnpm changeset` to create one. Tests, documentation, development-only dependencies and demo-only changes do not need one.
 
-The npm package settings must trust the GitHub Actions workflow `.github/workflows/release.yml` for the `Yusaku01/somen` repository and allow direct `npm publish`.
+Merging changesets into `main` updates the release PR. Review its version and changelog before merging. After CI and CodeQL pass on the release commit, the [Release workflow](.github/workflows/release.yml) creates the tag, publishes through npm Trusted Publishing and creates a GitHub Release. Alpha releases use the `alpha` dist-tag. See the [release guide](.github/releasing.md) for verification and retries.

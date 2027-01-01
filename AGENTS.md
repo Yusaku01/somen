@@ -1,6 +1,7 @@
 # Somen repository guide
 
 - `packages/core` contains the framework-independent Web Component and CLI. Keep Astro-specific code in `examples/astro-demo`.
+- Include a [changeset](.changeset/README.md) with user-facing changes to somenflow.
 - For release notes, version PRs, and publication timing, follow [.agents/skills/somen-release/SKILL.md](.agents/skills/somen-release/SKILL.md).
 - Keep `README.md` and `packages/core/README.md` consistent with the commands and API in the source.
 - Run the relevant checks after changes: `pnpm code:check`, `pnpm test`, `pnpm unused:check`, and `pnpm docs:check`. Build the Astro demo when it changes.
