@@ -4,6 +4,11 @@ packages:
 minimumReleaseAge: 7200 # five days, in minutes
 minimumReleaseAgeStrict: true
 overrides:
+  # Remove when micromark-extension-math accepts a patched KaTeX.
+  'micromark-extension-math@3.1.0>katex': 0.19.3
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  # Remove when SVGO supports css-what 8 and css-select 7.
+  'svgo@4.1.0>css-select': 7.0.0
+  'svgo@4.1.0>css-what': 8.1.0
 allowBuilds:
   lefthook: true
