@@ -5,7 +5,7 @@
 Install Somen in your Astro project.
 
 ```sh
-npm install somenflow@alpha
+npm install somenflow
 ```
 
 ## Markdown and MDX

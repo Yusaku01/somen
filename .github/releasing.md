@@ -29,11 +29,11 @@ PRをマージするたびには公開しない。利用者に届ける機能・
 
 既存のバージョンには再公開しない。CIや開発用依存だけの更新ではバージョンPRを作らない。前回公開からの実装・CLI・公開設定の変更、または `release:include` / `release:security` / `release:breaking` のあるマージ済みPRがなければ公開を見送る。
 
-alpha期間は `0.1.0-alpha.N` を継続し、npmの `alpha` に公開する。安定版へ移す判断は別途行い、alphaの公開で `latest` を動かさない。GitHubもprereleaseとして扱う。beta・rcも同様に専用チャンネルを使う。
+初期開発中は `0.1.0` から通常の `0.x` で公開する。修正は `patch`、機能追加は `minor` とし、公開のたびにnpmの `latest` とGitHubのLatestを更新する。利用者は `npm install somenflow` で導入できる。プレリリースの再開や `1.0.0` への移行は別途判断する。
 
 ## リリースPRの確認
 
-`pnpm changeset status --since origin/main --verbose` でブランチの予定を確認できる。alpha期間に反映したノートは `.changeset/pre/` に移り、次のalphaでは再度数えない。リリースPRでバージョンが意図せず安定版に切り替わっていないことを確認する。準備に失敗した場合はmainでRelease PRを再実行する。
+`pnpm changeset status --since origin/main --verbose` でブランチの予定を確認できる。リリースPRでバージョンが意図した `0.x` になり、反映したノートだけが削除されていることを確認する。準備に失敗した場合はmainでRelease PRを再実行する。
 
 ## GitHub側の前提
 

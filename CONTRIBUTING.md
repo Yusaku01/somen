@@ -38,4 +38,4 @@ CI runs this test as well. Git hooks keep their existing checks and do not launc
 
 Include a [changeset](.changeset/README.md) in PRs that change how people use `somenflow`. Run `pnpm changeset` to create one. Tests, documentation, development-only dependencies and demo-only changes do not need one.
 
-Merging changesets into `main` updates the release PR. Review its version and changelog before merging. After CI and CodeQL pass on the release commit, the [Release workflow](.github/workflows/release.yml) creates the tag, publishes through npm Trusted Publishing and creates a GitHub Release. Alpha releases use the `alpha` dist-tag. See the [release guide](.github/releasing.md) for verification and retries.
+Merging changesets into `main` updates the release PR. Review its version and changelog before merging. After CI and CodeQL pass on the release commit, the [Release workflow](.github/workflows/release.yml) creates the tag, publishes through npm Trusted Publishing and creates a GitHub Release. Regular 0.x releases update npm’s `latest` tag and GitHub’s Latest release. See the [release guide](.github/releasing.md) for verification and retries.

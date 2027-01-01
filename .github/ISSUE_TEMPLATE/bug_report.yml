@@ -9,7 +9,7 @@ body:
     id: version
     attributes:
       label: Somen version
-      placeholder: 0.1.0-alpha.2
+      placeholder: 0.1.0
     validations:
       required: true
   - type: textarea

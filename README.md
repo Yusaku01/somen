@@ -4,7 +4,7 @@ English | [日本語](README.ja.md)
 
 Somen is a framework-independent Web Component for animated flow diagrams written with HTML nodes and connections. The layout adapts to the available space and the size of each node.
 
-This is an alpha release under the MIT license. The npm package is `somenflow`.
+Somen is in early development (0.x) under the MIT license. The npm package is `somenflow`.
 
 ![Animated communication flow between a browser, API, and database, with blue and green particles moving between three nodes](assets/flow-preview.gif)
 
@@ -13,7 +13,7 @@ This is an alpha release under the MIT license. The npm package is `somenflow`.
 Install the package in the project that will use it:
 
 ```sh
-npm install somenflow@alpha
+npm install somenflow
 ```
 
 Register the custom elements once in a browser-side entry point:
