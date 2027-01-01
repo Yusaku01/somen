@@ -44,6 +44,7 @@ try {
         version: doc.version,
         nodes: doc.nodes.length,
         connections: doc.connections.length,
+        ...(doc.groups?.length ? { groups: doc.groups.length } : {}),
       }) + '\n',
     );
   } else if (command === 'export') {

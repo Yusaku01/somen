@@ -44,6 +44,8 @@ npx somen validate diagram.json
 npx somen export diagram.json --out site --lang ja
 ```
 
+For diagrams with groups, the JSON output of `validate` reports the total number of groups, including nested groups, in `groups`.
+
 Serve the exported folder over HTTP. It contains `index.html` and the runtime modules, so Astro and a bundler are not needed. `init` and `export` refuse to overwrite existing destinations.
 
 ## Scope and limitations
