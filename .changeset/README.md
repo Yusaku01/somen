@@ -12,7 +12,7 @@ Adds a group count to the output of `somen validate` for grouped diagrams.
 
 Use `patch` for a fix and `minor` for a feature. Write the note in English and explain what users can do after upgrading. Discuss breaking changes with a maintainer first and include migration steps. Do not use `major` or exit alpha without a separate decision.
 
-Tests, documentation, CI, development tools and the private Astro demo alone need no changeset. If a source change has no effect on users, explain why in the PR and ask a maintainer to apply `no-changeset`. This label only waives the requirement for a new note.
+Tests, documentation, CI, development tools and the static demo alone need no changeset. If a source change has no effect on users, explain why in the PR and ask a maintainer to apply `no-changeset`. This label only waives the requirement for a new note.
 
 ## Release pull request
 

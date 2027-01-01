@@ -34,7 +34,7 @@ export function classifyIssue({ title = '', body = '', labels = [] }) {
       /packages\/core\/src|flow-(?:diagram|node|group|connection)|Web Component|レイアウト|ノード/i,
     ],
     ['cli', /\bCLI\b|somen (?:init|validate|export)/i],
-    ['demo', /examples\/astro-demo|Astroデモ|Astro demo|スクリーンショット/i],
+    ['demo', /examples\/demo|デモ|\bdemo\b|スクリーンショット/i],
     ['docs', /\bREADME\b|docs\/|ドキュメント|文書/i],
     ['automation', /GitHub Actions|\.github\/|自動マージ|auto.?merge|自動レビュー|triage/i],
   ])

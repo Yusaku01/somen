@@ -11,9 +11,9 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Use `pnpm build` to build the core package and `pnpm code:format` to format its source files.
+Open the URL printed by `pnpm dev` to preview the [static HTML demo](examples/demo/index.html). The command builds the core once and starts Vite+. After editing `packages/core/src`, run `pnpm build` again and reload the page.
 
-Keep framework-independent code in `packages/core` and Astro-specific examples in `examples/astro-demo`. Add or update documentation when changing the public API.
+Keep framework-independent code in `packages/core` and the demo in `examples/demo`. Use `pnpm code:format` to format changes. Add or update documentation when changing the public API.
 
 Before opening a pull request, run:
 
@@ -22,10 +22,10 @@ pnpm code:check
 pnpm test
 pnpm unused:check
 pnpm docs:check
-pnpm --dir examples/astro-demo build
+pnpm test:automation
 ```
 
-Run the Chromium integration test separately. Install the browser once before the first run:
+Run the Chromium tests for the demo and the core separately. Install the browser once before the first run:
 
 ```sh
 pnpm exec playwright install chromium

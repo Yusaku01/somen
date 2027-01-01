@@ -5,7 +5,7 @@ import { classifyIssue, runTriage } from './triage.mjs';
 test('a roadmap with evidence gets areas and review status without a guessed priority', () => {
   const labels = classifyIssue({
     title: '[Roadmap] 図の拡張',
-    body: 'flow-groupを使って説明図を作りたい。examples/astro-demoで実際に表示を確認し、CLIの出力も検証する。',
+    body: 'flow-groupを使って説明図を作りたい。examples/demoで実際に表示を確認し、CLIの出力も検証する。',
   });
   assert.ok(labels.includes('roadmap'));
   assert.ok(labels.includes('enhancement'));

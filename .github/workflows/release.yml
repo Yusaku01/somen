@@ -85,7 +85,6 @@ jobs:
       - run: pnpm test:automation
       - run: pnpm unused:check
       - run: pnpm docs:check
-      - run: pnpm --dir examples/astro-demo build
       - name: Check npm version
         id: registry
         run: |
