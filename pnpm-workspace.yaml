@@ -4,6 +4,6 @@ packages:
 minimumReleaseAge: 7200 # five days, in minutes
 minimumReleaseAgeStrict: true
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
 allowBuilds:
   lefthook: true
