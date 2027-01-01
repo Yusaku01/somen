@@ -28,7 +28,10 @@ Exported folders can be hosted by any static HTTP server. No Astro is needed.
 `;
 
 try {
-  if (!command || ['help', '--help', '-h'].includes(command)) process.stdout.write(help);
+  const subcommandHelp =
+    ['init', 'validate', 'export'].includes(command) && ['--help', '-h'].includes(input);
+  if (!command || ['help', '--help', '-h'].includes(command) || subcommandHelp)
+    process.stdout.write(help);
   else if (command === 'init') {
     const target = resolve(input ?? 'diagram.json');
     await writeFile(target, JSON.stringify(exampleDocument, null, 2) + '\n', { flag: 'wx' });
