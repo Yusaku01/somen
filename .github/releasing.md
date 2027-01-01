@@ -23,7 +23,7 @@ CI、開発ツール、開発用依存、テストやデモだけの更新は、
 PRをマージするたびには公開しない。利用者に届ける機能・修正がまとまり、その内容のコードレビューと必要なブラウザー確認を終えた時点で、通常のレビューを受けるバージョン更新PRを作る。
 
 1. 公開する変更をmainへマージする。生成予定のノートを確認し、内部保守だけのPRに掲載ラベルを付けない。
-2. `packages/core/package.json` のバージョンを上げるPRを作る。目的、利用者に届く変更、前提PRを書く。バージョン更新に `Auto Approval` は使わない。
+2. `packages/core/package.json` のバージョンを上げるPRを作る。目的、利用者に届く変更、前提PRを書く。
 3. バージョン更新PRのレビュー・マージ後、そのmainコミットのCIとCodeQLが成功したら、[Release workflow](workflows/release.yml) がタグ、npm公開、GitHub Releaseの作成を順に行う。CIには実ブラウザーのテストも含む。
 4. npmのバージョン・dist-tag、GitHub Releaseと生成されたノートを確認する。
 
