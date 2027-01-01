@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:
   contents: read
@@ -14,12 +15,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           package-manager-cache: false
       - run: npm install --global pnpm@12.30.1
       - run: pnpm install --frozen-lockfile
+      - name: Check release notes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SKIP_NOTE: ${{ contains(github.event.pull_request.labels.*.name, 'no-changeset') }}
+        run: |
+          pnpm changeset status --since "$BASE_SHA" --allow-no-changes
+          # Check the merged tree, including notes newly archived on main.
+          node .github/scripts/check-changeset.mjs "$BASE_SHA" "$GITHUB_SHA"
       - run: pnpm code:check
       - run: pnpm test
       - run: pnpm test:automation

@@ -1,5 +1,6 @@
 // This module is also used by the labeler. Unknown changes stay visible in notes.
 export const releaseLabels = {
+  'no-changeset': ['ededed', 'No user-facing change to the published package'],
   'release:internal': ['ededed', 'CI, development tools, or other internal maintenance'],
   'release:include': ['0e8a16', 'Explicitly include a user-facing release change'],
   'release:skip': ['ededed', 'Explicitly omit this PR from release notes'],
@@ -44,6 +45,7 @@ export function internalChange({ files, complete, labels = [], manifests }) {
   return files.every((file) => {
     // Both sides of a rename matter: moving published code into tests is a removal.
     return [file.filename, file.previous_filename].filter(Boolean).every((path) => {
+      if (path.startsWith('.changeset/') || path === 'packages/core/CHANGELOG.md') return true;
       if (path === 'packages/core/package.json') {
         return Boolean(manifests) && !manifestAffectsUsers(manifests.before, manifests.after);
       }

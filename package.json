@@ -14,9 +14,14 @@
     "docs:check": "markdownlint-cli2 \"**/*.md\" && node scripts/check-doc-links.mjs",
     "prepare": "lefthook install",
     "somen": "node packages/core/cli/index.mjs",
-    "test:automation": "node --test .github/scripts/*.test.mjs"
+    "test:automation": "node --test .github/scripts/*.test.mjs",
+    "changeset": "changeset",
+    "release:version": "changeset version && pnpm install --frozen-lockfile && pnpm docs:check"
   },
   "devDependencies": {
+    "@changesets/cli": "3.2.0",
+    "@changesets/get-github-info": "1.0.1",
+    "@changesets/parse": "1.1.0",
     "@playwright/test": "1.66.1",
     "fallow": "3.59.1",
     "lefthook": "2.3.3",
