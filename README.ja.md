@@ -4,7 +4,7 @@
 
 Somenは、HTMLでノードと接続を記述して、動きのあるフロー図を表示するWeb Componentです。特定のフレームワークに依存せず、表示領域と各ノードの大きさに合わせて配置を調整します。
 
-現在は開発中のalpha版です。ライセンスはMITで、npmパッケージ名は`somenflow`です。
+Somenは現在、初期開発段階（0.x）です。ライセンスはMITで、npmパッケージ名は`somenflow`です。
 
 ![ブラウザー、API、データベースを結ぶ3ノードの通信フロー。青と緑の粒子が右へ流れるアニメーション](assets/flow-preview.gif)
 
@@ -13,7 +13,7 @@ Somenは、HTMLでノードと接続を記述して、動きのあるフロー�
 図を表示するプロジェクトにパッケージをインストールします。
 
 ```sh
-npm install somenflow@alpha
+npm install somenflow
 ```
 
 ブラウザー側のスクリプトで、カスタム要素を一度登録してください。

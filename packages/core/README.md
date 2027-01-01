@@ -4,12 +4,12 @@
 
 Somen displays animated flow diagrams from HTML nodes and connections. It uses Web Components and native SVG motion, with no runtime dependencies. The layout adapts to the diagram's width.
 
-This is an alpha release under the MIT license.
+Somen is in early development (0.x) under the MIT license.
 
 ## Install
 
 ```sh
-npm install somenflow@alpha
+npm install somenflow
 ```
 
 The CLI requires Node.js 22 or later. Browser imports using the package name require a bundler or import map.

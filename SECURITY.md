@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Somen is currently in alpha. Security fixes are provided for the latest published prerelease only.
+During initial development (0.x), security fixes are provided only for the version tagged `latest` on npm.
 
 ## Reporting a vulnerability
 
