@@ -1,6 +1,6 @@
 import { test } from 'vite-plus/test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, writeFile, rm, access } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, rm, access, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,6 +59,26 @@ test('CLI validates and exports grouped decisions with the complete portable run
     assert.match(html, /<flow-node name="ready" shape="decision">/);
     assert.match(html, /from="ready" to="done" label=""/);
     await access(join(cwd, 'site/runtime/content-elements.js'));
+  } finally {
+    await rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test('CLI shows help immediately after a known subcommand without creating files', async () => {
+  const cwd = await mkdtemp(join(tmpdir(), 'somen-help-cli-'));
+  const run = (...args) => spawnSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8' });
+  try {
+    for (const command of ['init', 'validate', 'export']) {
+      for (const flag of ['--help', '-h']) {
+        const result = run(command, flag);
+        assert.equal(result.status, 0, result.stderr);
+        assert.match(result.stdout, new RegExp(`somen ${command} `));
+      }
+    }
+    const unknown = run('something-else', '--help');
+    assert.equal(unknown.status, 1);
+    assert.match(unknown.stderr, /Unknown command/);
+    assert.deepEqual(await readdir(cwd), []);
   } finally {
     await rm(cwd, { recursive: true, force: true });
   }
