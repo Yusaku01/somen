@@ -5,5 +5,8 @@ minimumReleaseAge: 7200 # five days, in minutes
 minimumReleaseAgeStrict: true
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  # Remove when SVGO supports css-what 8 and css-select 7.
+  'svgo@4.1.0>css-select': 7.0.0
+  'svgo@4.1.0>css-what': 8.1.0
 allowBuilds:
   lefthook: true
