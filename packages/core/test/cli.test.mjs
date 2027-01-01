@@ -44,7 +44,10 @@ test('CLI validates and exports grouped decisions with the complete portable run
       JSON.stringify({
         version: 1,
         label: 'Decision',
-        groups: [{ id: 'check', label: 'Check' }],
+        groups: [
+          { id: 'phase', label: 'Phase' },
+          { id: 'check', label: 'Check', parent: 'phase' },
+        ],
         nodes: [
           { id: 'ready', label: 'Ready?', group: 'check', shape: 'decision' },
           { id: 'done', label: 'Done' },
@@ -52,7 +55,15 @@ test('CLI validates and exports grouped decisions with the complete portable run
         connections: [{ id: 'next', from: 'ready', to: 'done' }],
       }),
     );
-    assert.equal(run('validate', 'grouped.json').status, 0);
+    const result = run('validate', 'grouped.json');
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), {
+      valid: true,
+      version: 1,
+      nodes: 2,
+      connections: 1,
+      groups: 2,
+    });
     assert.equal(run('export', 'grouped.json', '--out', 'site').status, 0);
     const html = await readFile(join(cwd, 'site/index.html'), 'utf8');
     assert.match(html, /<flow-group name="check" label="Check">/);
