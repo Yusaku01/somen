@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>シンプルな図 — Somen</title>
+    <link rel="stylesheet" href="./demo.css" />
+    <script type="module" src="./demo.js"></script>
+    <style>
+      main {
+        margin: clamp(2rem, 8vh, 5rem) auto;
+        padding: clamp(1rem, 4vw, 1.5rem);
+      }
+      nav {
+        font-size: 0.8rem;
+        margin-bottom: 2rem;
+        letter-spacing: 0.15em;
+        color: #94a3b8;
+      }
+      h1 {
+        font-size: clamp(1.75rem, 5vw, 2rem);
+      }
+      .code-example {
+        margin-top: 2rem;
+      }
+      .code-example h2 {
+        margin: 0;
+        font-size: 1rem;
+      }
+      .links {
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><span>SOMEN</span></nav>
+      <h1>シンプルな図</h1>
+      <section>
+        <flow-diagram label="クライアントとサーバーの通信" autoplay>
+          <span slot="caption">クライアントとサーバーの通信</span>
+          <span slot="pause-label">一時停止</span>
+          <span slot="play-label">再生</span>
+          <flow-node name="client">クライアント</flow-node>
+          <flow-connection
+            name="request"
+            label="リクエスト"
+            color="#70a0ff"
+            shape="square"
+          ></flow-connection>
+          <flow-node name="server">サーバー</flow-node>
+          <flow-connection
+            name="response"
+            from="server"
+            to="client"
+            label="レスポンス"
+            color="#9ae8c5"
+            shape="circle"
+          ></flow-connection>
+        </flow-diagram>
+        <div class="code-example">
+          <h2>▼図のコード</h2>
+          <pre><code></code></pre>
+        </div>
+      </section>
+      <p class="links"><a href="./grouped/">グループと判断フローを見る →</a></p>
+      <p class="links"><a href="./examples/">カスタマイズされた図を見る →</a></p>
+      <p class="links"><a href="./data/">JSONから図を作る →</a></p>
+    </main>
+  </body>
+</html>

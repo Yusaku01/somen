@@ -34,7 +34,7 @@ Then write the diagram in HTML:
 
 A connection between two nodes infers its endpoints. Set `from` and `to` for branches or reverse connections. Browser imports using the package name require a bundler or import map.
 
-Groups use `<flow-group name="phase" label="Phase">…</flow-group>`; decision nodes use `shape="decision"`. Connection labels appear on their lines and can be omitted. See [groups and decisions](docs/api.md#groups-and-decisions) and the [development demo](examples/astro-demo/src/pages/grouped.astro).
+Groups use `<flow-group name="phase" label="Phase">…</flow-group>`; decision nodes use `shape="decision"`. Connection labels appear on their lines and can be omitted. See [groups and decisions](docs/api.md#groups-and-decisions) and the [development demo](examples/demo/grouped/index.html).
 
 ## Scope and limitations
 
@@ -48,6 +48,6 @@ Somen does not automatically lay out complex graphs or guarantee that lines neve
 
 - [CLI](packages/core/README.md#edit-and-export)
 - [API reference](docs/api.md): HTML attributes, appearance, playback, and JSON projects
-- [Astro guide](examples/astro-demo/README.md): Markdown, MDX, and structured data
+- [Astro guide](docs/astro.md): Markdown, MDX, and structured data
 - [Contributing](CONTRIBUTING.md): local setup, checks, and releases
 - [Security policy](SECURITY.md): private vulnerability reports

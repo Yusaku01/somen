@@ -24,7 +24,7 @@ const help = `somen — coordinate-free native SVG diagrams
   somen validate diagram.json           Validate the shared authoring format
   somen export diagram.json --out DIR [--lang ja]  Create a portable HTML + runtime folder
 
-Exported folders can be hosted by any static HTTP server. No Astro is needed.
+Exported folders can be hosted by any static HTTP server.
 `;
 
 try {

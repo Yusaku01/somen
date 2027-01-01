@@ -1,6 +1,6 @@
 # Somen API reference
 
-[Getting started](../README.md) · [CLI](../packages/core/README.md#edit-and-export) · [Astro guide](../examples/astro-demo/README.md)
+[Getting started](../README.md) · [CLI](../packages/core/README.md#edit-and-export) · [Astro guide](astro.md)
 
 ## HTML attributes
 

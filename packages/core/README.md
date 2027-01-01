@@ -46,7 +46,7 @@ npx somen export diagram.json --out site --lang ja
 
 For diagrams with groups, the JSON output of `validate` reports the total number of groups, including nested groups, in `groups`.
 
-Serve the exported folder over HTTP. It contains `index.html` and the runtime modules, so Astro and a bundler are not needed. `init` and `export` refuse to overwrite existing destinations.
+Serve the exported folder over HTTP. It contains `index.html` and the runtime modules and runs without a bundler. `init` and `export` refuse to overwrite existing destinations.
 
 ## Scope and limitations
 
@@ -57,6 +57,6 @@ Playback starts automatically only with `autoplay`, and a reduced-motion prefere
 ## Documentation
 
 - [API reference](https://github.com/Yusaku01/somen/blob/main/docs/api.md): attributes, appearance, playback, and JSON projects
-- [Astro guide](https://github.com/Yusaku01/somen/blob/main/examples/astro-demo/README.md): Markdown, MDX, and structured data
+- [Astro guide](https://github.com/Yusaku01/somen/blob/main/docs/astro.md): Markdown, MDX, and structured data
 - [Contributing](https://github.com/Yusaku01/somen/blob/main/CONTRIBUTING.md)
 - [Security policy](https://github.com/Yusaku01/somen/blob/main/SECURITY.md)

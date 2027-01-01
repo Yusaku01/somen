@@ -1,0 +1,38 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #fff;
+  background: #000;
+  line-height: 1.6;
+}
+main {
+  box-sizing: border-box;
+  width: min(100%, 768px);
+  margin: 2rem auto;
+  padding: 1rem;
+}
+a {
+  color: #a5c9ff;
+}
+h1 {
+  overflow-wrap: anywhere;
+}
+flow-diagram {
+  display: block;
+  margin: 1.5rem 0;
+}
+flow-node:not(:defined) {
+  display: block;
+  padding: 1rem;
+}
+flow-connection:not(:defined) {
+  display: none;
+}
+pre {
+  padding: 1rem;
+  border: 1px solid #333;
+  border-radius: 0.25rem;
+  overflow: auto;
+  background: #0b0b0b;
+  font-size: 0.75rem;
+}

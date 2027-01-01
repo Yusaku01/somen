@@ -34,7 +34,7 @@ import 'somenflow/register';
 
 接続を二つのノードの間に置くと、接続元と接続先を省略できます。分岐や逆方向の接続では`from`と`to`を指定します。ブラウザーでパッケージ名を使ってimportするには、バンドラーかimport mapが必要です。
 
-関連するノードは`<flow-group name="phase" label="処理の範囲">…</flow-group>`で囲み、判断ノードには`shape="decision"`を指定します。接続ラベルは線上に表示され、不要な場合は省略できます。[グループと判断ノードのAPI](docs/api.md#groups-and-decisions)と[開発中のデモ](examples/astro-demo/src/pages/grouped.astro)を参照してください。
+関連するノードは`<flow-group name="phase" label="処理の範囲">…</flow-group>`で囲み、判断ノードには`shape="decision"`を指定します。接続ラベルは線上に表示され、不要な場合は省略できます。[グループと判断ノードのAPI](docs/api.md#groups-and-decisions)と[開発中のデモ](examples/demo/grouped/index.html)を参照してください。
 
 ## 対応範囲
 
@@ -48,6 +48,6 @@ Somenは、記事やドキュメントに入れる小さな通信図・処理フ
 
 - [CLI](packages/core/README.md#edit-and-export)
 - [APIリファレンス](docs/api.md)：HTML属性、見た目、再生制御、JSON形式
-- [Astroガイド](examples/astro-demo/README.md)：Markdown、MDX、構造化データ
+- [Astroガイド](docs/astro.md)：Markdown、MDX、構造化データ
 - [開発・貢献](CONTRIBUTING.md)：開発環境、検査、リリース手順
 - [セキュリティポリシー](SECURITY.md)：脆弱性の非公開報告先

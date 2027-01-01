@@ -5,10 +5,12 @@ docs/verification.md
 docs/screenshots/studio.jpg
 docs/screenshots/appearance-examples.jpg
 packages/core/dist/
+# Existing checkouts may still contain build outputs from the former demo.
 examples/astro-demo/dist/
 examples/astro-demo/.astro/
 examples/astro-demo/public/runtime/
 examples/astro-demo/public/studio/
+
 *.tgz
 *.tsbuildinfo
 test-results/
