@@ -4,6 +4,8 @@ packages:
 minimumReleaseAge: 7200 # five days, in minutes
 minimumReleaseAgeStrict: true
 overrides:
+  # Remove when micromark-extension-math accepts a patched KaTeX.
+  'micromark-extension-math@3.1.0>katex': 0.19.3
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
 allowBuilds:
   lefthook: true
